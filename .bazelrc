@@ -1,0 +1,86 @@
+# Bazel configuration for KevsMoQ iOS project
+
+# =============================================================================
+# CRITICAL: Xcode 26.2 Compatibility Workarounds
+# =============================================================================
+# Xcode 26.2 has known issues with Bazel's xcode-locator binary (missing LC_UUID)
+# These settings bypass the problematic toolchain detection
+
+# Disable bzlmod (using WORKSPACE instead) - must be first
+# common --noenable_bzlmod
+
+# Explicit Xcode paths to bypass xcode-locator
+build --repo_env=DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+# build --repo_env=SDKROOT=/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk
+
+# Force Xcode version override to prevent xcode-locator from running
+# build --xcode_version_config=//xcode:host_xcodes
+startup --host_jvm_args=-Dbazel.use_xcode_locator=false
+
+# Use direct compiler paths - bypasses wrapped_clang which has dyld issues
+# Setting these in repo_env ensures they are used during toolchain configuration
+# build --repo_env=CC=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+# build --repo_env=CXX=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++
+# build --action_env=CC=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+# build --action_env=CXX=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++
+# build --host_action_env=CC=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+# build --host_action_env=CXX=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++
+
+# Attempt to fix wrapped_clang dyld issues during toolchain resolution
+# build --repo_env=BAZEL_USE_CPP_ONLY_TOOLCHAIN=1
+
+# =============================================================================
+# C++ Settings
+# =============================================================================
+build --cxxopt=-std=c++20
+build --host_cxxopt=-std=c++20
+
+# =============================================================================
+# Apple/iOS Settings
+# =============================================================================
+build --apple_platform_type=ios
+build --objccopt=-fobjc-arc
+
+# Simulator configuration
+build:simulator --ios_simulator_device="iPhone 17 Pro"
+build:simulator --ios_simulator_version=18.0
+build:simulator --cpu=ios_sim_arm64
+
+# Device configuration (for Apple Silicon Macs building for device)
+build:device --cpu=ios_arm64
+build:device --apple_platform_type=ios
+
+# =============================================================================
+# Build Configurations
+# =============================================================================
+# Debug configuration
+build:debug --compilation_mode=dbg
+build:debug --apple_generate_dsym
+
+# Release configuration
+build:release --compilation_mode=opt
+build:release --apple_generate_dsym
+
+# =============================================================================
+# Performance
+# =============================================================================
+build --jobs=auto
+
+# =============================================================================
+# Additional Workarounds
+# =============================================================================
+# Set rpath for proper library linking
+build --linkopt=-Wl,-rpath,/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib
+
+# Enable toolchain resolution (required for iOS builds)
+build --incompatible_enable_cc_toolchain_resolution
+
+# Sandbox settings - sometimes needed for Xcode tools
+build --spawn_strategy=local
+build --strategy=ObjcCompile=local
+build --strategy=CppCompile=local
+build --strategy=CppLink=local
+
+# Ensure Apple toolchain is used
+# build --apple_crosstool_top=@local_config_apple_cc//:toolchain
+# build --crosstool_top=@local_config_apple_cc//:toolchain

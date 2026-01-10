@@ -1,0 +1,627 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A931714C2F11A3E2004B19FC /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A931714B2F11A3E2004B19FC /* AVFoundation.framework */; };
+		A931714E2F11A3E9004B19FC /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A931714D2F11A3E9004B19FC /* CoreMedia.framework */; };
+		A93171502F11A3EE004B19FC /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A931714F2F11A3EE004B19FC /* CoreVideo.framework */; };
+		A93171522F11A3F4004B19FC /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A93171512F11A3F4004B19FC /* Metal.framework */; };
+		A93171542F11A3FA004B19FC /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A93171532F11A3FA004B19FC /* MetalKit.framework */; };
+		A93171562F11A3FF004B19FC /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A93171552F11A3FF004B19FC /* CoreText.framework */; };
+		A93171582F11A407004B19FC /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A93171572F11A407004B19FC /* CoreGraphics.framework */; };
+		A931715A2F11A40D004B19FC /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A93171592F11A40D004B19FC /* QuartzCore.framework */; };
+		A931715C2F11A414004B19FC /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A931715B2F11A414004B19FC /* WebKit.framework */; };
+		A931715E2F11AAA2004B19FC /* MobileCoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A931715D2F11AAA2004B19FC /* MobileCoreServices.framework */; };
+		A93171602F11AADE004B19FC /* reckless_in_pyrmont.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = A931715F2F11AADE004B19FC /* reckless_in_pyrmont.mp4 */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A931710B2F119C46004B19FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A93170E72F119C45004B19FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A93170EE2F119C45004B19FC;
+			remoteInfo = KevsMoQ;
+		};
+		A93171152F119C46004B19FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A93170E72F119C45004B19FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A93170EE2F119C45004B19FC;
+			remoteInfo = KevsMoQ;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A93170EF2F119C45004B19FC /* KevsMoQ.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KevsMoQ.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A931710A2F119C46004B19FC /* KevsMoQTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KevsMoQTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A93171142F119C46004B19FC /* KevsMoQUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KevsMoQUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A931714B2F11A3E2004B19FC /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		A931714D2F11A3E9004B19FC /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
+		A931714F2F11A3EE004B19FC /* CoreVideo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreVideo.framework; path = System/Library/Frameworks/CoreVideo.framework; sourceTree = SDKROOT; };
+		A93171512F11A3F4004B19FC /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		A93171532F11A3FA004B19FC /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		A93171552F11A3FF004B19FC /* CoreText.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
+		A93171572F11A407004B19FC /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		A93171592F11A40D004B19FC /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		A931715B2F11A414004B19FC /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		A931715D2F11AAA2004B19FC /* MobileCoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MobileCoreServices.framework; path = System/Library/Frameworks/MobileCoreServices.framework; sourceTree = SDKROOT; };
+		A931715F2F11AADE004B19FC /* reckless_in_pyrmont.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; name = reckless_in_pyrmont.mp4; path = ../../../../vids/reckless_in_pyrmont.mp4; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A931711C2F119C46004B19FC /* Exceptions for "KevsMoQ" folder in "KevsMoQ" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A93170EE2F119C45004B19FC /* KevsMoQ */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A93170F12F119C45004B19FC /* KevsMoQ */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A931711C2F119C46004B19FC /* Exceptions for "KevsMoQ" folder in "KevsMoQ" target */,
+			);
+			path = KevsMoQ;
+			sourceTree = "<group>";
+		};
+		A931710D2F119C46004B19FC /* KevsMoQTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = KevsMoQTests;
+			sourceTree = "<group>";
+		};
+		A93171172F119C46004B19FC /* KevsMoQUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = KevsMoQUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A93170EC2F119C45004B19FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A931715E2F11AAA2004B19FC /* MobileCoreServices.framework in Frameworks */,
+				A931715C2F11A414004B19FC /* WebKit.framework in Frameworks */,
+				A931715A2F11A40D004B19FC /* QuartzCore.framework in Frameworks */,
+				A93171582F11A407004B19FC /* CoreGraphics.framework in Frameworks */,
+				A93171562F11A3FF004B19FC /* CoreText.framework in Frameworks */,
+				A93171542F11A3FA004B19FC /* MetalKit.framework in Frameworks */,
+				A93171522F11A3F4004B19FC /* Metal.framework in Frameworks */,
+				A93171502F11A3EE004B19FC /* CoreVideo.framework in Frameworks */,
+				A931714E2F11A3E9004B19FC /* CoreMedia.framework in Frameworks */,
+				A931714C2F11A3E2004B19FC /* AVFoundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A93171072F119C46004B19FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A93171112F119C46004B19FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A93170E62F119C45004B19FC = {
+			isa = PBXGroup;
+			children = (
+				A931715F2F11AADE004B19FC /* reckless_in_pyrmont.mp4 */,
+				A93170F12F119C45004B19FC /* KevsMoQ */,
+				A931710D2F119C46004B19FC /* KevsMoQTests */,
+				A93171172F119C46004B19FC /* KevsMoQUITests */,
+				A931714A2F11A3E2004B19FC /* Frameworks */,
+				A93170F02F119C45004B19FC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A93170F02F119C45004B19FC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A93170EF2F119C45004B19FC /* KevsMoQ.app */,
+				A931710A2F119C46004B19FC /* KevsMoQTests.xctest */,
+				A93171142F119C46004B19FC /* KevsMoQUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A931714A2F11A3E2004B19FC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A931715D2F11AAA2004B19FC /* MobileCoreServices.framework */,
+				A931715B2F11A414004B19FC /* WebKit.framework */,
+				A93171592F11A40D004B19FC /* QuartzCore.framework */,
+				A93171572F11A407004B19FC /* CoreGraphics.framework */,
+				A93171552F11A3FF004B19FC /* CoreText.framework */,
+				A93171532F11A3FA004B19FC /* MetalKit.framework */,
+				A93171512F11A3F4004B19FC /* Metal.framework */,
+				A931714F2F11A3EE004B19FC /* CoreVideo.framework */,
+				A931714D2F11A3E9004B19FC /* CoreMedia.framework */,
+				A931714B2F11A3E2004B19FC /* AVFoundation.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A93170EE2F119C45004B19FC /* KevsMoQ */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A931711D2F119C46004B19FC /* Build configuration list for PBXNativeTarget "KevsMoQ" */;
+			buildPhases = (
+				A93170EB2F119C45004B19FC /* Sources */,
+				A93170EC2F119C45004B19FC /* Frameworks */,
+				A93170ED2F119C45004B19FC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A93170F12F119C45004B19FC /* KevsMoQ */,
+			);
+			name = KevsMoQ;
+			packageProductDependencies = (
+			);
+			productName = KevsMoQ;
+			productReference = A93170EF2F119C45004B19FC /* KevsMoQ.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A93171092F119C46004B19FC /* KevsMoQTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A93171222F119C46004B19FC /* Build configuration list for PBXNativeTarget "KevsMoQTests" */;
+			buildPhases = (
+				A93171062F119C46004B19FC /* Sources */,
+				A93171072F119C46004B19FC /* Frameworks */,
+				A93171082F119C46004B19FC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A931710C2F119C46004B19FC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A931710D2F119C46004B19FC /* KevsMoQTests */,
+			);
+			name = KevsMoQTests;
+			packageProductDependencies = (
+			);
+			productName = KevsMoQTests;
+			productReference = A931710A2F119C46004B19FC /* KevsMoQTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A93171132F119C46004B19FC /* KevsMoQUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A93171252F119C46004B19FC /* Build configuration list for PBXNativeTarget "KevsMoQUITests" */;
+			buildPhases = (
+				A93171102F119C46004B19FC /* Sources */,
+				A93171112F119C46004B19FC /* Frameworks */,
+				A93171122F119C46004B19FC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A93171162F119C46004B19FC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A93171172F119C46004B19FC /* KevsMoQUITests */,
+			);
+			name = KevsMoQUITests;
+			packageProductDependencies = (
+			);
+			productName = KevsMoQUITests;
+			productReference = A93171142F119C46004B19FC /* KevsMoQUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A93170E72F119C45004B19FC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2620;
+				TargetAttributes = {
+					A93170EE2F119C45004B19FC = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					A93171092F119C46004B19FC = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = A93170EE2F119C45004B19FC;
+					};
+					A93171132F119C46004B19FC = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = A93170EE2F119C45004B19FC;
+					};
+				};
+			};
+			buildConfigurationList = A93170EA2F119C45004B19FC /* Build configuration list for PBXProject "KevsMoQ" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A93170E62F119C45004B19FC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A93170F02F119C45004B19FC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A93170EE2F119C45004B19FC /* KevsMoQ */,
+				A93171092F119C46004B19FC /* KevsMoQTests */,
+				A93171132F119C46004B19FC /* KevsMoQUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A93170ED2F119C45004B19FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A93171602F11AADE004B19FC /* reckless_in_pyrmont.mp4 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A93171082F119C46004B19FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A93171122F119C46004B19FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A93170EB2F119C45004B19FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A93171062F119C46004B19FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A93171102F119C46004B19FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A931710C2F119C46004B19FC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A93170EE2F119C45004B19FC /* KevsMoQ */;
+			targetProxy = A931710B2F119C46004B19FC /* PBXContainerItemProxy */;
+		};
+		A93171162F119C46004B19FC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A93170EE2F119C45004B19FC /* KevsMoQ */;
+			targetProxy = A93171152F119C46004B19FC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A931711E2F119C46004B19FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z55DB652JS;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KevsMoQ/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pyrmontbrewery.KevsMoQ;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A931711F2F119C46004B19FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z55DB652JS;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KevsMoQ/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pyrmontbrewery.KevsMoQ;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A93171202F119C46004B19FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = Z55DB652JS;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		A93171212F119C46004B19FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = Z55DB652JS;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A93171232F119C46004B19FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z55DB652JS;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pyrmontbrewery.KevsMoQTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KevsMoQ.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KevsMoQ";
+			};
+			name = Debug;
+		};
+		A93171242F119C46004B19FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z55DB652JS;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pyrmontbrewery.KevsMoQTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KevsMoQ.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KevsMoQ";
+			};
+			name = Release;
+		};
+		A93171262F119C46004B19FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z55DB652JS;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pyrmontbrewery.KevsMoQUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = KevsMoQ;
+			};
+			name = Debug;
+		};
+		A93171272F119C46004B19FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z55DB652JS;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pyrmontbrewery.KevsMoQUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = KevsMoQ;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A93170EA2F119C45004B19FC /* Build configuration list for PBXProject "KevsMoQ" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A93171202F119C46004B19FC /* Debug */,
+				A93171212F119C46004B19FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A931711D2F119C46004B19FC /* Build configuration list for PBXNativeTarget "KevsMoQ" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A931711E2F119C46004B19FC /* Debug */,
+				A931711F2F119C46004B19FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A93171222F119C46004B19FC /* Build configuration list for PBXNativeTarget "KevsMoQTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A93171232F119C46004B19FC /* Debug */,
+				A93171242F119C46004B19FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A93171252F119C46004B19FC /* Build configuration list for PBXNativeTarget "KevsMoQUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A93171262F119C46004B19FC /* Debug */,
+				A93171272F119C46004B19FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A93170E72F119C45004B19FC /* Project object */;
+}

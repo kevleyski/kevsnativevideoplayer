@@ -1,0 +1,21 @@
+###############################################################################
+# Bazel now uses Bzlmod by default to manage external dependencies.
+# Please consider migrating your external dependencies from WORKSPACE to MODULE.bazel.
+#
+# For more details, please check https://github.com/bazelbuild/bazel/issues/18958
+###############################################################################
+
+bazel_dep(name = "rules_apple", version = "4.3.3")
+bazel_dep(name = "apple_support", version = "1.24.0")
+bazel_dep(name = "rules_swift", version = "3.4.1")
+
+
+# Register Apple toolchains for Bzlmod
+apple = use_extension("@rules_apple//apple:extensions.bzl", "toolchains")
+use_repo(apple, "apple_toolchains_repo")
+
+# Register Swift toolchains for Bzlmod
+swift = use_extension("@rules_swift//swift:extensions.bzl", "toolchains")
+use_repo(swift, "swift_toolchains_repo")
+
+# Optionally, you can migrate more dependencies from WORKSPACE to MODULE.bazel as needed.

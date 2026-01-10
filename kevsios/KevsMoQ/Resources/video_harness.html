@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<!--
+    video_harness.html
+    KevsMoQ
+
+    Copyright (c) Pyrmont Brewery 2025. All rights reserved.
+    Author: Kevin Staunton-Lambert
+
+    HTML5 video test harness - displays pre-processed video frames
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KevsMoQ Video Harness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #1a1a1a;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #00ff41;
+        }
+
+        .status {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .status.playing { color: #00ff41; }
+        .status.paused { color: #00cc33; }
+        .status.ended { color: #888; }
+
+        .video-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: #000000;
+        }
+
+        #videoCanvas {
+            max-width: 100%;
+            max-height: 100%;
+            background: #000;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 255, 65, 0.2);
+        }
+
+        .controls {
+            background: #1a1a1a;
+            padding: 16px;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        .control-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+
+        button {
+            background: #2a2a2a;
+            color: #e0e0e0;
+            border: 1px solid #3a3a3a;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #3a3a3a;
+            border-color: #00ff41;
+            box-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button.active {
+            background: #1a3a1a;
+            border-color: #00ff41;
+            color: #00ff41;
+        }
+
+        select {
+            background: #2a2a2a;
+            color: #e0e0e0;
+            border: 1px solid #3a3a3a;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            min-width: 140px;
+        }
+
+        select:hover {
+            border-color: #00ff41;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            min-width: 100px;
+            accent-color: #00ff41;
+        }
+
+        .slider-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .slider-label {
+            font-size: 12px;
+            color: #888;
+            min-width: 70px;
+        }
+
+        .slider-value {
+            font-size: 12px;
+            color: #00ff41;
+            min-width: 40px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .info-panel {
+            background: #0a0a0a;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #2a2a2a;
+            font-family: 'Menlo', 'Monaco', monospace;
+            font-size: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+        }
+
+        .info-label {
+            color: #666;
+        }
+
+        .info-value {
+            color: #00ff41;
+            font-weight: 500;
+        }
+
+        .placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            text-align: center;
+        }
+
+        .placeholder-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: #00ff41;
+        }
+
+        .placeholder-text {
+            font-size: 14px;
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            .control-row {
+                flex-direction: column;
+            }
+
+            button, select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>KevsMoQ Video Harness</h1>
+        <span id="status" class="status">Ready</span>
+    </div>
+
+    <div class="video-container">
+        <canvas id="videoCanvas" width="640" height="360"></canvas>
+    </div>
+
+    <div class="controls">
+        <div class="control-row">
+            <button id="btnLoad">Load Bundled</button>
+            <button id="btnSelectFile">Select File...</button>
+            <button id="btnPlay">Play</button>
+            <button id="btnPause">Pause</button>
+            <select id="shaderSelect">
+                <option value="passthrough">No Effect</option>
+                <option value="grayscale">Grayscale</option>
+                <option value="sepia">Sepia</option>
+                <option value="edge_detect">Edge Detection</option>
+                <option value="gaussian_blur">Gaussian Blur</option>
+                <option value="chromatic_aberration">Chromatic Aberration</option>
+                <option value="vignette">Vignette</option>
+                <option value="invert">Invert</option>
+                <option value="sharpen">Sharpen</option>
+                <option value="emboss">Emboss</option>
+            </select>
+        </div>
+
+        <div class="control-row">
+            <div class="slider-group">
+                <span class="slider-label">Intensity:</span>
+                <input type="range" id="intensitySlider" min="0" max="100" value="100">
+                <span id="intensityValue" class="slider-value">100%</span>
+            </div>
+            <button id="btnOverlay" class="active">Overlay ON</button>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-row">
+                <span class="info-label">Resolution:</span>
+                <span id="infoResolution" class="info-value">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Frame:</span>
+                <span id="infoFrame" class="info-value">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Timecode:</span>
+                <span id="infoTimecode" class="info-value">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Shader:</span>
+                <span id="infoShader" class="info-value">passthrough</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">FPS:</span>
+                <span id="infoFPS" class="info-value">-</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // MINIMAL JS - All video processing happens in native C++20 code
+        // This harness only receives pre-processed frames and blits them to canvas
+        // ============================================================================
+
+        const canvas = document.getElementById('videoCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Frame timing for FPS calculation
+        let lastFrameTime = 0;
+        let frameCount = 0;
+        let fps = 0;
+
+        // State
+        let overlayEnabled = true;
+        let videoMetadata = null;
+
+        // ============================================================================
+        // Native Video Interface - Called BY native code
+        // ============================================================================
+        window.NativeVideo = {
+            // Called by native to deliver a processed frame
+            onFrame: function(arrayBuffer, width, height, metadata) {
+                // Resize canvas if needed
+                if (canvas.width !== width || canvas.height !== height) {
+                    canvas.width = width;
+                    canvas.height = height;
+                }
+
+                // Create ImageData from ArrayBuffer
+                const pixels = new Uint8ClampedArray(arrayBuffer);
+                const imageData = new ImageData(pixels, width, height);
+
+                // Blit to canvas - that's it! Native does all the work
+                ctx.putImageData(imageData, 0, 0);
+
+                // Update info display
+                updateInfo(metadata);
+                updateFPS();
+            },
+
+            // Called when video is loaded
+            onLoaded: function(path) {
+                updateStatus('paused', 'Loaded: ' + path.split('/').pop());
+            },
+
+            // Called when video metadata is available
+            onMetadata: function(meta) {
+                videoMetadata = meta;
+                document.getElementById('infoResolution').textContent =
+                    meta.width + ' x ' + meta.height;
+            },
+
+            // Called when playback state changes
+            onStateChange: function(state) {
+                updateStatus(state, state.charAt(0).toUpperCase() + state.slice(1));
+            },
+
+            // Called when shader changes
+            onShaderChange: function(shaderName) {
+                document.getElementById('infoShader').textContent = shaderName;
+                document.getElementById('shaderSelect').value = shaderName;
+            },
+
+            // Called with list of available shaders
+            onShaderList: function(shaders) {
+                const select = document.getElementById('shaderSelect');
+                select.innerHTML = '';
+                shaders.forEach(function(shader) {
+                    const option = document.createElement('option');
+                    option.value = shader;
+                    option.textContent = formatShaderName(shader);
+                    select.appendChild(option);
+                });
+            },
+
+            // Called on error
+            onError: function(message) {
+                updateStatus('ended', 'Error: ' + message);
+                console.error('Native error:', message);
+            }
+        };
+
+        // ============================================================================
+        // Helper Functions
+        // ============================================================================
+
+        function updateStatus(state, text) {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = text;
+            statusEl.className = 'status ' + state;
+        }
+
+        function updateInfo(metadata) {
+            if (metadata) {
+                document.getElementById('infoFrame').textContent = metadata.frameNumber;
+                document.getElementById('infoTimecode').textContent = metadata.timecode;
+            }
+        }
+
+        function updateFPS() {
+            frameCount++;
+            const now = performance.now();
+            if (now - lastFrameTime >= 1000) {
+                fps = frameCount;
+                frameCount = 0;
+                lastFrameTime = now;
+                document.getElementById('infoFPS').textContent = fps + ' fps';
+            }
+        }
+
+        function formatShaderName(name) {
+            return name.split('_').map(function(word) {
+                return word.charAt(0).toUpperCase() + word.slice(1);
+            }).join(' ');
+        }
+
+        // ============================================================================
+        // Commands TO Native (simple triggers, no processing logic)
+        // ============================================================================
+
+        function sendToNative(cmd, params) {
+            if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.video) {
+                var message = { cmd: cmd };
+                if (params) {
+                    for (var key in params) {
+                        message[key] = params[key];
+                    }
+                }
+                window.webkit.messageHandlers.video.postMessage(message);
+            } else {
+                console.log('Native bridge not available:', cmd, params);
+            }
+        }
+
+        // ============================================================================
+        // UI Event Handlers
+        // ============================================================================
+
+        document.getElementById('btnLoad').addEventListener('click', function() {
+            // Load bundled video
+            sendToNative('load', { path: 'reckless_in_pyrmont.mp4' });
+        });
+
+        document.getElementById('btnSelectFile').addEventListener('click', function() {
+            // Request file picker from native
+            sendToNative('selectFile');
+        });
+
+        document.getElementById('btnPlay').addEventListener('click', function() {
+            sendToNative('play');
+        });
+
+        document.getElementById('btnPause').addEventListener('click', function() {
+            sendToNative('pause');
+        });
+
+        document.getElementById('shaderSelect').addEventListener('change', function() {
+            sendToNative('shader', { type: this.value });
+        });
+
+        document.getElementById('intensitySlider').addEventListener('input', function() {
+            var value = this.value / 100;
+            document.getElementById('intensityValue').textContent = this.value + '%';
+            sendToNative('intensity', { value: value });
+        });
+
+        document.getElementById('btnOverlay').addEventListener('click', function() {
+            overlayEnabled = !overlayEnabled;
+            this.textContent = overlayEnabled ? 'Overlay ON' : 'Overlay OFF';
+            this.classList.toggle('active', overlayEnabled);
+            sendToNative('overlay', { show: overlayEnabled });
+        });
+
+        // Request shader list and auto-load video on startup
+        window.addEventListener('load', function() {
+            sendToNative('getShaders');
+            updateStatus('ready', 'Ready - Click Play to begin');
+
+            // Draw placeholder
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00ff41';
+            ctx.font = '14px -apple-system, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Click Play to start', canvas.width / 2, canvas.height / 2);
+
+            // Auto-load bundled video
+            setTimeout(function() {
+                sendToNative('load', { path: 'reckless_in_pyrmont.mp4' });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
